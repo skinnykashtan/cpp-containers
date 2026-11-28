@@ -28,3 +28,14 @@ TEST(Array, Get_Method) {
     array.get<1>() = 3;
     ASSERT_EQ(3, array.get<1>());
 }
+
+TEST(Array, Front_Method) {
+    Array<int, 5> array{1,2,3,4,5};
+    const Array<int, 5> array2{1,2,3,4,5};
+
+    ASSERT_EQ(array[0], array.front());
+    ASSERT_EQ(array2[0], array2.front());
+
+    array.front() = 3;
+    ASSERT_EQ(3, array[0]);
+}
