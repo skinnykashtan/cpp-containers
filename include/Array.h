@@ -59,6 +59,22 @@ public:
     constexpr const T& back() const noexcept requires (N > 0) {
         return elems[N-1];
     }
+
+    constexpr T* begin() noexcept {
+        return elems;
+    }
+
+    constexpr T* end() noexcept {
+        return elems + N;
+    }
+
+    constexpr const T* begin() const noexcept {
+        return elems;
+    }
+
+    constexpr const T* end() const noexcept {
+        return elems + N;
+    }
 };
 
 #endif //CPP_CONTAINERS_ARRAY_H

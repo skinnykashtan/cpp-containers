@@ -15,6 +15,7 @@ FetchContent_Declare(
         GIT_SHALLOW TRUE
 )
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+set(BUILD_GMOCK ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 enable_testing()
 
@@ -24,6 +25,6 @@ add_executable(cpp_containers_tests
 )
 
 target_include_directories(cpp_containers_tests PRIVATE include)
-target_link_libraries(cpp_containers_tests PRIVATE GTest::gtest_main)
+target_link_libraries(cpp_containers_tests PRIVATE GTest::gtest_main GTest::gmock)
 include(GoogleTest)
 gtest_discover_tests(cpp_containers_tests DISCOVERY_MODE PRE_TEST)
