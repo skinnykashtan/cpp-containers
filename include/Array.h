@@ -75,6 +75,12 @@ public:
     constexpr const T* end() const noexcept {
         return elems + N;
     }
+
+    void fill(const T& value) {
+        for (std::size_t i=0; i<N; ++i) {
+            elems[i] = value;
+        }
+    }
 };
 
 #endif //CPP_CONTAINERS_ARRAY_H
